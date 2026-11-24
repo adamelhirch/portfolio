@@ -53,36 +53,56 @@
       fr: {
         meta: {
           description:
-            "Adam El Hirch est un étudiant en Data Science spécialisé en Business Intelligence, IA/ML et développement full-stack."
+            "Adam El Hirch est étudiant en Master MIAGE à l'Université Toulouse Capitole, spécialisé en IA appliquée, ingénierie de données et développement logiciel."
         },
         rules: [
           { selector: ".nav-link._1 .overflow._1", text: "Projets" },
           { selector: ".nav-link._2 .overflow._2", text: "À propos" },
           { selector: ".nav-link._3 .overflow._3", text: "Contact" },
-          { selector: '[data-i18n="about_greeting"]', text: "Salut, je suis étudiant en BUT Informatique (parcours AGED)." },
-          { selector: '[data-i18n="about_passion_1"]', text: "Je développe des projets IA, data et software orientés" },
-          { selector: '[data-i18n="about_passion_2"]', text: "architecture, performance et impact concret. <br />", html: true },
-          { selector: '[data-i18n="about_specialization"]', text: "En recherche de stage à partir de mars 2026" },
-          { selector: '[data-i18n="cat_prog"]', text: "Programmation" },
-          { selector: '[data-i18n="cat_ds"]', text: "Data Science & IA" },
+          { selector: '[data-i18n="about_greeting"]', text: "Salut, je suis étudiant en Master MIAGE à l'Université Toulouse Capitole." },
+          { selector: '[data-i18n="about_passion_1"]', text: "Je développe des solutions logicielles, data et IA orientées" },
+          { selector: '[data-i18n="about_passion_2"]', text: "architecture des systèmes, processus métier et impact concret. <br />", html: true },
+          { selector: '[data-i18n="about_specialization"]', text: "Passionné par la conception logicielle, l'IA appliquée et les produits innovants." },
+          { selector: '[data-i18n="cat_prog"]', text: "Développement & Logiciel" },
+          {
+            selector: '[data-i18n="skill_prog"]',
+            text: "<li>Java (POO)</li><li>Python</li><li>SQL</li><li>JavaScript / React</li><li>Tailwind CSS</li>",
+            html: true
+          },
+          { selector: '[data-i18n="cat_ds"]', text: "Bases de données & Data" },
           {
             selector: '[data-i18n="skill_ds"]',
-            text: "<li>Machine Learning</li><li>Deep Learning</li><li>NLP</li><li>Computer Vision</li><li>Statistiques</li>",
+            text: "<li>SQL relationnel avancé</li><li>Bases décisionnelles (Data Warehouse)</li><li>Intégration de données & ETL (KNIME, Python)</li><li>NoSQL (MongoDB)</li>",
             html: true
           },
-          { selector: '[data-i18n="cat_de"]', text: "Data Engineering" },
-          { selector: '[data-i18n="cat_bi"]', text: "Business Intelligence" },
-          { selector: '[data-i18n="cat_soft"]', text: "Compétences comportementales" },
+          { selector: '[data-i18n="cat_de"]', text: "Systèmes d'Information & ERP" },
+          {
+            selector: '[data-i18n="skill_de"]',
+            text: "<li>Modélisation SI & processus (UML, Merise, BPMN)</li><li>ERP & CRM (Odoo)</li><li>Cadrage agile & analyse des besoins</li><li>Git, Docker & Linux</li>",
+            html: true
+          },
+          { selector: '[data-i18n="cat_bi"]', text: "IA appliquée & Décisionnel" },
+          {
+            selector: '[data-i18n="skill_bi"]',
+            text: "<li>Machine Learning appliqué (scikit-learn)</li><li>NLP & Recherche d'information (BM25, TF-IDF)</li><li>Workflows LLM & APIs IA générative</li><li>Power BI & Dashboards analytiques</li>",
+            html: true
+          },
+          { selector: '[data-i18n="cat_pm"]', text: "Gestion de projet & Méthodes" },
+          {
+            selector: '[data-i18n="skill_pm"]',
+            text: "<li>Méthodologies agiles (Scrum, Kanban)</li><li>Cadrage de projet & ingénierie numérique</li><li>Outils de pilotage (Linear, Notion)</li><li>Documentation technique & restitution</li>",
+            html: true
+          },
+          { selector: '[data-i18n="cat_soft"]', text: "Soft Skills" },
           {
             selector: '[data-i18n="skill_soft"]',
-            text: "<li>Résolution de problèmes</li><li>Gestion du stress</li><li>Adaptabilité</li><li>Travail en équipe</li><li>Résilience</li><li>Esprit critique</li>",
+            text: "<li>Résolution de problèmes complexes</li><li>Capacité d'adaptation & rigueur</li><li>Communication & travail en équipe</li><li>Sens du produit & vision utilisateur</li>",
             html: true
           },
-          { selector: '[data-i18n="cat_pm"]', text: "Gestion de projet" },
           { selector: '[data-i18n="cat_languages"]', text: "Langues" },
           {
             selector: '[data-i18n="skill_languages"]',
-            text: "<li>Français</li><li>English</li><li>Español</li><li>العربية</li>",
+            text: "<li>Français (Langue maternelle)</li><li>English (Courant / C1)</li><li>Español (Bilingue)</li><li>العربية (Oral)</li>",
             html: true
           },
           { selector: ".main > .list-wrapper .project-name-wrap .div-4 .span", text: "rôle" },
@@ -99,36 +119,56 @@
       es: {
         meta: {
           description:
-            "Adam El Hirch es estudiante de Data Science especializado en Business Intelligence, IA/ML y desarrollo full-stack."
+            "Adam El Hirch es estudiante de Máster MIAGE en la Universidad Toulouse Capitole, especializado en IA aplicada, ingeniería de datos y desarrollo de software."
         },
         rules: [
           { selector: ".nav-link._1 .overflow._1", text: "Proyectos" },
           { selector: ".nav-link._2 .overflow._2", text: "Sobre mí" },
           { selector: ".nav-link._3 .overflow._3", text: "Contacto" },
-          { selector: '[data-i18n="about_greeting"]', text: "Hola, soy estudiante de BUT Informatique (itinerario AGED)." },
-          { selector: '[data-i18n="about_passion_1"]', text: "Desarrollo proyectos de IA, datos y software enfocados en" },
-          { selector: '[data-i18n="about_passion_2"]', text: "arquitectura, rendimiento e impacto real. <br />", html: true },
-          { selector: '[data-i18n="about_specialization"]', text: "Busco prácticas a partir de marzo de 2026" },
-          { selector: '[data-i18n="cat_prog"]', text: "Programación" },
-          { selector: '[data-i18n="cat_ds"]', text: "Data Science e IA" },
+          { selector: '[data-i18n="about_greeting"]', text: "Hola, soy estudiante de Máster MIAGE en la Universidad Toulouse Capitole." },
+          { selector: '[data-i18n="about_passion_1"]', text: "Desarrollo soluciones de software, datos e IA enfocadas en" },
+          { selector: '[data-i18n="about_passion_2"]', text: "arquitectura de sistemas, procesos de negocio e impacto real. <br />", html: true },
+          { selector: '[data-i18n="about_specialization"]', text: "Apasionado por el diseño de software, la IA aplicada y los productos innovadores." },
+          { selector: '[data-i18n="cat_prog"]', text: "Desarrollo y Software" },
           {
-            selector: '[data-i18n="skill_ds"]',
-            text: "<li>Machine Learning</li><li>Deep Learning</li><li>NLP</li><li>Computer Vision</li><li>Estadística</li>",
+            selector: '[data-i18n="skill_prog"]',
+            text: "<li>Java (POO)</li><li>Python</li><li>SQL</li><li>JavaScript / React</li><li>Tailwind CSS</li>",
             html: true
           },
-          { selector: '[data-i18n="cat_de"]', text: "Data Engineering" },
-          { selector: '[data-i18n="cat_bi"]', text: "Business Intelligence" },
+          { selector: '[data-i18n="cat_ds"]', text: "Bases de datos y Data" },
+          {
+            selector: '[data-i18n="skill_ds"]',
+            text: "<li>SQL relacional avanzado</li><li>Bases de datos decisionales (Data Warehouse)</li><li>Integración de datos y ETL (KNIME, Python)</li><li>NoSQL (MongoDB)</li>",
+            html: true
+          },
+          { selector: '[data-i18n="cat_de"]', text: "Sistemas de Información y ERP" },
+          {
+            selector: '[data-i18n="skill_de"]',
+            text: "<li>Modelado de SI y procesos (UML, Merise, BPMN)</li><li>ERP y CRM (Odoo)</li><li>Análisis de requisitos y necesidades ágiles</li><li>Git, Docker y Linux</li>",
+            html: true
+          },
+          { selector: '[data-i18n="cat_bi"]', text: "IA aplicada e Inteligencia de Negocio" },
+          {
+            selector: '[data-i18n="skill_bi"]',
+            text: "<li>Machine Learning aplicado (scikit-learn)</li><li>NLP y Recuperación de Información (BM25, TF-IDF)</li><li>Workflows LLM y APIs de IA generativa</li><li>Power BI y Paneles analíticos</li>",
+            html: true
+          },
+          { selector: '[data-i18n="cat_pm"]', text: "Gestión de proyectos y Métodos" },
+          {
+            selector: '[data-i18n="skill_pm"]',
+            text: "<li>Metodologías ágiles (Scrum, Kanban)</li><li>Definición de proyectos e ingeniería digital</li><li>Herramientas de gestión (Linear, Notion)</li><li>Documentación técnica y restitución</li>",
+            html: true
+          },
           { selector: '[data-i18n="cat_soft"]', text: "Habilidades blandas" },
           {
             selector: '[data-i18n="skill_soft"]',
-            text: "<li>Resolución de problemas</li><li>Gestión del estrés</li><li>Adaptabilidad</li><li>Trabajo en equipo</li><li>Resiliencia</li><li>Pensamiento crítico</li>",
+            text: "<li>Resolución de problemas complejos</li><li>Adaptabilidad y rigor</li><li>Comunicación y trabajo en equipo</li><li>Visión de producto orientada al usuario</li>",
             html: true
           },
-          { selector: '[data-i18n="cat_pm"]', text: "Gestión de proyectos" },
           { selector: '[data-i18n="cat_languages"]', text: "Idiomas" },
           {
             selector: '[data-i18n="skill_languages"]',
-            text: "<li>Español</li><li>Français</li><li>English</li><li>العربية</li>",
+            text: "<li>Español (Bilingüe)</li><li>Français (Nativo)</li><li>English (Fluido)</li><li>العربية (Oral)</li>",
             html: true
           },
           { selector: ".main > .list-wrapper .project-name-wrap .div-4 .span", text: "rol" },
@@ -476,18 +516,18 @@
           { selector: '[data-i18n=\"about_page_hero_2\"]', text: "quelque chose" },
           { selector: '[data-i18n=\"about_page_hero_3\"]', text: "de fort" },
           { selector: '[data-i18n=\"about_page_hero_4\"]', text: "ensemble" },
-          { selector: '[data-i18n=\"about_page_intro_1\"]', text: "Je suis étudiant en BUT Informatique (parcours AGED)." },
-          { selector: '[data-i18n=\"about_page_intro_2\"]', text: "Je me concentre sur les systèmes d'IA, les architectures avancées et l'ingénierie orientée performance." },
-          { selector: '[data-i18n=\"about_page_intro_3\"]', text: "Je recherche actuellement un stage à partir de mars 2026." },
-          { selector: '[data-i18n=\"about_page_intro_4\"]', text: "L'an dernier, j'ai effectué un stage dans une SARL au Maroc, où j'ai travaillé sur l'extraction, le nettoyage et la structuration de données, ainsi que sur la production de tableaux de bord de reporting opérationnel." },
-          { selector: '[data-i18n=\"about_page_focus_title\"]', text: "Domaines de focus" },
-          { selector: '[data-i18n=\"about_page_focus_1\"]', text: "Systèmes d'IA, LLM, Machine Learning et NLP." },
-          { selector: '[data-i18n=\"about_page_focus_2\"]', text: "Architectures logicielles avancées et concepts techniques approfondis." },
-          { selector: '[data-i18n=\"about_page_focus_3\"]', text: "Compréhension des systèmes en profondeur, limites et stratégies d'optimisation." },
-          { selector: '[data-i18n=\"about_page_focus_4\"]', text: "Technologies modernes comme Rust, avec un focus performance et sécurité." },
-          { selector: '[data-i18n=\"about_page_focus_5\"]', text: "Projets open source et expérimentaux à forte ambition technique." },
-          { selector: '[data-i18n=\"about_page_work_title\"]', text: "Ma façon de travailler" },
-          { selector: '[data-i18n=\"about_page_work_text\"]', text: "Je combine profondeur technique et exécution structurée : planification, priorisation, optimisation des ressources et ownership de bout en bout. Mon objectif est d'évoluer vers des rôles techniques à responsabilité : architecture logicielle, lead technique, R&D et création de produit." },
+          { selector: '[data-i18n="about_page_intro_1"]', text: "Salut, je suis étudiant en Master MIAGE à l'Université Toulouse Capitole (diplômé d'un BUT Informatique parcours AGED)." },
+          { selector: '[data-i18n="about_page_intro_2"]', text: "Je conçois des solutions logicielles fiables, des flux de données et des systèmes d'IA appliquée." },
+          { selector: '[data-i18n="about_page_intro_3"]', text: "Fort intérêt pour l'architecture des systèmes d'information, les processus métier et le pilotage agile de projets." },
+          { selector: '[data-i18n="about_page_intro_4"]', text: "Récemment en stage de fin d'études chez Vanille Désiré : refonte complète du thème Shopify, automatisation logistique Python/Sendcloud, module CRM Odoo sur mesure et workflows multi-agents IA." },
+          { selector: '[data-i18n="about_page_focus_title"]', text: "Domaines de focus" },
+          { selector: '[data-i18n="about_page_focus_1"]', text: "Systèmes d'IA, LLM, Machine Learning appliqué et NLP." },
+          { selector: '[data-i18n="about_page_focus_2"]', text: "Systèmes d'information, modélisation des processus (BPMN, UML) et intégration ERP." },
+          { selector: '[data-i18n="about_page_focus_3"]', text: "Génie logiciel, clean architecture et bases de données relationnelles avancées." },
+          { selector: '[data-i18n="about_page_focus_4"]', text: "Stack de développement moderne : Java, Python, SQL, React et conteneurisation Docker." },
+          { selector: '[data-i18n="about_page_focus_5"]', text: "Ingénierie des données et systèmes décisionnels (Data Warehouse, ETL, BI)." },
+          { selector: '[data-i18n="about_page_work_title"]', text: "Ma façon de travailler" },
+          { selector: '[data-i18n="about_page_work_text"]', text: "Je combine profondeur technique et exécution structurée : planification, priorisation, optimisation des ressources et ownership de bout en bout. Mon objectif est d'évoluer vers des rôles techniques à responsabilité : architecture logicielle, lead technique, R&D et création de produit." },
           { selector: '[data-i18n=\"footer_title\"]', text: "entrons en<br />contact", html: true },
           { selector: '[data-i18n=\"footer_email_label\"]', text: "e-mail" },
           { selector: '[data-i18n=\"footer_github_label\"]', text: "github" },
@@ -503,21 +543,21 @@
           { selector: ".nav-link._1 .overflow._1", text: "Proyectos" },
           { selector: ".nav-link._2 .overflow._2", text: "Sobre mí" },
           { selector: ".nav-link._3 .overflow._3", text: "Contacto" },
-          { selector: '[data-i18n=\"about_page_resume_btn\"]', text: "cv ->" },
-          { selector: '[data-i18n=\"about_page_hero_1\"]', text: "creemos" },
-          { selector: '[data-i18n=\"about_page_hero_2\"]', text: "algo" },
-          { selector: '[data-i18n=\"about_page_hero_3\"]', text: "potente" },
-          { selector: '[data-i18n=\"about_page_hero_4\"]', text: "juntos" },
-          { selector: '[data-i18n=\"about_page_intro_1\"]', text: "Soy estudiante de BUT Informatique (itinerario AGED)." },
-          { selector: '[data-i18n=\"about_page_intro_2\"]', text: "Me enfoco en sistemas de IA, arquitecturas avanzadas e ingeniería orientada al rendimiento." },
-          { selector: '[data-i18n=\"about_page_intro_3\"]', text: "Actualmente busco prácticas a partir de marzo de 2026." },
-          { selector: '[data-i18n=\"about_page_intro_4\"]', text: "El año pasado hice prácticas en una SARL en Marruecos, donde trabajé en extracción, limpieza y estructuración de datos, además de la elaboración de dashboards de reporting operativo." },
-          { selector: '[data-i18n=\"about_page_focus_title\"]', text: "Áreas de enfoque" },
-          { selector: '[data-i18n=\"about_page_focus_1\"]', text: "Sistemas de IA, LLM, Machine Learning y NLP." },
-          { selector: '[data-i18n=\"about_page_focus_2\"]', text: "Arquitecturas de software avanzadas y conceptos técnicos profundos." },
-          { selector: '[data-i18n=\"about_page_focus_3\"]', text: "Comprensión profunda de sistemas, límites y estrategias de optimización." },
-          { selector: '[data-i18n=\"about_page_focus_4\"]', text: "Tecnologías modernas como Rust, con foco en rendimiento y seguridad." },
-          { selector: '[data-i18n=\"about_page_focus_5\"]', text: "Proyectos open source y experimentales con alta exigencia técnica." },
+          { selector: '[data-i18n="about_page_resume_btn"]', text: "cv ->" },
+          { selector: '[data-i18n="about_page_hero_1"]', text: "creemos" },
+          { selector: '[data-i18n="about_page_hero_2"]', text: "algo" },
+          { selector: '[data-i18n="about_page_hero_3"]', text: "potente" },
+          { selector: '[data-i18n="about_page_hero_4"]', text: "juntos" },
+          { selector: '[data-i18n="about_page_intro_1"]', text: "Hola, soy estudiante de Máster MIAGE en la Universidad Toulouse Capitole (graduado de BUT Informática AGED)." },
+          { selector: '[data-i18n="about_page_intro_2"]', text: "Diseño soluciones de software fiables, flujos de datos y sistemas de IA aplicada." },
+          { selector: '[data-i18n="about_page_intro_3"]', text: "Gran interés en arquitectura de sistemas de información, procesos de negocio y entrega ágil de proyectos." },
+          { selector: '[data-i18n="about_page_intro_4"]', text: "Recientemente completé mis prácticas de fin de estudios en Vanille Désiré: reconstrucción completa de Shopify, automatización logística Python/Sendcloud, módulo CRM Odoo a medida y asistentes IA multiagente." },
+          { selector: '[data-i18n="about_page_focus_title"]', text: "Áreas de enfoque" },
+          { selector: '[data-i18n="about_page_focus_1"]', text: "Sistemas de IA, LLM, Machine Learning aplicado y NLP." },
+          { selector: '[data-i18n="about_page_focus_2"]', text: "Sistemas de información, modelado de procesos (BPMN, UML) e integración ERP." },
+          { selector: '[data-i18n="about_page_focus_3"]', text: "Ingeniería de software, clean architecture y bases de datos relacionales avanzadas." },
+          { selector: '[data-i18n="about_page_focus_4"]', text: "Stack de desarrollo moderno: Java, Python, SQL, React y contenedores Docker." },
+          { selector: '[data-i18n="about_page_focus_5"]', text: "Ingeniería de datos y sistemas de soporte a la decisión (Data Warehouse, ETL, BI)." },
           { selector: '[data-i18n=\"about_page_work_title\"]', text: "Cómo trabajo" },
           { selector: '[data-i18n=\"about_page_work_text\"]', text: "Combino profundidad técnica con ejecución estructurada: planificación, priorización, optimización de recursos y ownership end-to-end. Mi objetivo es evolucionar hacia roles técnicos de responsabilidad: arquitectura, lead técnico, I+D y creación de producto." },
           { selector: '[data-i18n=\"footer_title\"]', text: "pongámonos en<br />contacto", html: true },
