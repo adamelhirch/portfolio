@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-wf-page="about-local" data-wf-site="600be19268d1cb46eb5169bf" data-wf-status="1">
+<html lang="en" data-wf-page="about-local" data-wf-site="600be19268d1cb46eb5169bf" data-wf-status="1">
 
 <head>
   <meta charset="utf-8">
@@ -234,12 +234,13 @@
 </head>
 
 <body>
-  <div class="html-cursor w-embed">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="html-cursor w-embed" aria-hidden="true">
     <div class="cursor"></div>
   </div>
 
   <div class="w-embed">
-    <div id="grain-overlay"></div>
+    <div id="grain-overlay" aria-hidden="true"></div>
     <style>
       #grain-overlay {
         pointer-events: none;
@@ -317,13 +318,14 @@
   </div>
 
   <div class="page-wrapper">
-    <div class="navigation">
-      <div class="menu-wrapper"><a href="#" class="menu-button white w-inline-block">
-          <div class="line-bot white"></div>
-          <div class="line-top white"></div>
-        </a></div>
+    <header class="navigation">
+      <div class="menu-wrapper"><button type="button" class="menu-button white w-inline-block" aria-label="Open menu"
+          aria-expanded="false" aria-controls="site-nav-menu">
+          <span class="line-bot white" aria-hidden="true"></span>
+          <span class="line-top white" aria-hidden="true"></span>
+        </button></div>
       <div class="titel-wrap"><a href="index.html" class="title white-text">adam el hirch</a></div>
-      <div class="nav-menu">
+      <nav id="site-nav-menu" aria-label="Primary navigation" class="nav-menu">
         <div class="nav-link-wrapper">
           <div class="link-wrapper-titel">
             <div class="in-link-wrap titel"><a href="index.html" class="titel"><span class="hidden-titel"><strong
@@ -348,32 +350,35 @@
               <div class="text white medium">GitHub</div>
             </a></div>
         </div>
-      </div>
+      </nav>
       <div class="basic-wrap">
         <div class="black-outline-text-wrap white"></div>
       </div>
-    </div>
+    </header>
 
+    <main id="main-content" tabindex="-1">
     <div id="top" class="section-hero about">
       <div class="wrapper bro">
-        <h2 class="hero-header fade-up tricks about-hero-blur-target" data-slide="left" data-i18n="about_page_hero_1">
-          let's</h2>
-        <div class="img-text-wrap">
-          <h2 class="hero-header fade-up tricks _1 about-hero-blur-target" data-slide="right"
-            data-i18n="about_page_hero_2">create</h2>
-          <div class="text-image-1 about-hero-blur-target" data-slide="left">
+        <h1 class="about-hero-heading">
+        <span class="hero-header fade-up tricks about-hero-blur-target" data-slide="left" data-i18n="about_page_hero_1">
+          let's</span>
+        <span class="img-text-wrap">
+          <span class="hero-header fade-up tricks _1 about-hero-blur-target" data-slide="right"
+            data-i18n="about_page_hero_2">create</span>
+          <span class="text-image-1 about-hero-blur-target" data-slide="left">
             <img src="images/candigo-thumb-large.jpg" alt="CandiGO" class="about-inline-image">
-          </div>
-        </div>
-        <h2 class="hero-header fade-up tricks _2 about-hero-blur-target" data-slide="left"
-          data-i18n="about_page_hero_3">something</h2>
-        <div class="img-text-wrap">
-          <div class="text-image-2 about-hero-blur-target" data-slide="right">
+          </span>
+        </span>
+        <span class="hero-header fade-up tricks _2 about-hero-blur-target" data-slide="left"
+          data-i18n="about_page_hero_3">something</span>
+        <span class="img-text-wrap">
+          <span class="text-image-2 about-hero-blur-target" data-slide="right">
             <img src="images/seriesflix-thumb-large.jpg" alt="SeriesFlix" class="about-inline-image">
-          </div>
-          <h2 class="hero-header fade-up tricks _3 about-hero-blur-target" data-slide="right"
-            data-i18n="about_page_hero_4">together</h2>
-        </div>
+          </span>
+          <span class="hero-header fade-up tricks _3 about-hero-blur-target" data-slide="right"
+            data-i18n="about_page_hero_4">together</span>
+        </span>
+        </h1>
       </div>
     </div>
 
@@ -410,7 +415,7 @@
     <div class="section project">
       <div class="wrapper flex projects _2">
         <div id="heading-container-focus" class="wrap h4">
-          <h4 class="fade-up3 tricks" data-i18n="about_page_focus_title">Focus Areas</h4>
+          <h2 class="fade-up3 heading-scale-4 tricks" data-i18n="about_page_focus_title">Focus Areas</h2>
         </div>
         <div class="wrap project">
           <ul class="text-block project">
@@ -429,7 +434,7 @@
     <div class="section project">
       <div class="wrapper flex projects _2">
         <div id="heading-container-how" class="wrap h4">
-          <h4 class="fade-up4 tricks" data-i18n="about_page_work_title">How I Work</h4>
+          <h2 class="fade-up4 heading-scale-4 tricks" data-i18n="about_page_work_title">How I Work</h2>
         </div>
         <div class="wrap project">
           <div class="text-block project" data-i18n="about_page_work_text">
@@ -441,10 +446,11 @@
         </div>
       </div>
     </div>
+    </main>
 
-    <div id="contact" class="section v4">
+    <footer id="contact" class="section v4">
       <div id="heading-container3" class="div-block-6">
-        <h3 class="fade-up3 tricks" data-i18n="footer_title">get in<br />touch</h3>
+        <h2 class="fade-up3 heading-scale-3 tricks" data-i18n="footer_title">get in<br />touch</h2>
       </div>
       <div class="contact-wrapper">
         <div class="btm-line"></div>
@@ -469,9 +475,9 @@
         </div>
         <div class="btm-line"></div>
       </div>
-    </div>
+    </footer>
 
-    <div class="line-wrapper">
+    <div class="line-wrapper" aria-hidden="true">
       <div class="inner-line-wrapper _1">
         <div class="line _1"></div>
       </div>
@@ -572,6 +578,7 @@
   <script>
     window.SiteI18n && window.SiteI18n.apply();
   </script>
+  <script src="vendor/js/nav-a11y.js"></script>
 
   <script>
     var tricksWord = document.getElementsByClassName('tricks');

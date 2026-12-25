@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- This site was created in Webflow. https://webflow.com --><!-- Last Published: Sun Jan 19 2025 15:38:51 GMT+0000 (Coordinated Universal Time) -->
-<html data-wf-page="62ac97cbea112f255f60c7b1" data-wf-site="600be19268d1cb46eb5169bf" data-wf-status="1"
+<html lang="en" data-wf-page="62ac97cbea112f255f60c7b1" data-wf-site="600be19268d1cb46eb5169bf" data-wf-status="1"
     class="w-mod-js w-mod-ix wf-lato-n1-active wf-lato-i1-active wf-lato-n3-active wf-lato-i3-active wf-lato-n4-active wf-lato-i4-active wf-lato-n7-active wf-lato-i7-active wf-lato-n9-active wf-lato-i9-active wf-active">
 
 <head>
@@ -216,11 +216,12 @@
 </head>
 
 <body>
-    <div class="html-cursor w-embed">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="html-cursor w-embed" aria-hidden="true">
         <div class="cursor"></div>
     </div>
     <div class="w-embed">
-        <div id="grain-overlay"></div>
+        <div id="grain-overlay" aria-hidden="true"></div>
         <style>
             #grain-overlay {
                 pointer-events: none;
@@ -301,14 +302,15 @@
         </script>
     </div>
     <div class="page-wrapper">
-        <div id="app" class="app"></div>
-        <div class="navigation">
-            <div class="menu-wrapper"><a href="#" class="menu-button white w-inline-block">
-                    <div class="line-bot white"></div>
-                    <div class="line-top white"></div>
-                </a></div>
+        <div id="app" class="app" aria-hidden="true"></div>
+        <header class="navigation">
+            <div class="menu-wrapper"><button type="button" class="menu-button white w-inline-block" aria-label="Open menu"
+                    aria-expanded="false" aria-controls="site-nav-menu">
+                    <span class="line-bot white" aria-hidden="true"></span>
+                    <span class="line-top white" aria-hidden="true"></span>
+                </button></div>
             <div class="titel-wrap"><a href="index.html" class="title white-text">adam el hirch</a></div>
-            <div class="nav-menu">
+            <nav id="site-nav-menu" aria-label="Primary navigation" class="nav-menu">
                 <div class="nav-link-wrapper">
                     <div class="link-wrapper-titel">
                         <div class="in-link-wrap titel"><a href="index.html" class="titel"><span
@@ -339,11 +341,12 @@
                             <div class="text white medium">GitHub</div>
                         </a></div>
                 </div>
-            </div>
+            </nav>
             <div class="basic-wrap">
                 <div class="black-outline-text-wrap white"></div>
             </div>
-        </div>
+        </header>
+        <main id="main-content" tabindex="-1">
         <div id="top" class="hero">
             <div class="list-wrapper project">
                 <div class="project-name-wrap">
@@ -368,9 +371,11 @@
         <div class="section project">
             <div class="wrapper flex">
                 <div id="heading-container" class="wrap h4">
-                    <h4 class="fade-up tricks">NutriSight</h4>
-                    <h4 class="fade-up tricks">Nutritional Analysis</h4>
-                    <h4 class="fade-up tricks">Dashboard</h4>
+                    <h1 class="heading-scale-4 project-title-heading">
+                        <span class="fade-up tricks project-heading-line">NutriSight</span>
+                        <span class="fade-up tricks project-heading-line">Nutritional Analysis</span>
+                        <span class="fade-up tricks project-heading-line">Dashboard</span>
+                    </h1>
                 </div>
                 <div id="heading-container-desc" class="wrap project">
                     <div class="text-block project">
@@ -390,7 +395,7 @@
         <div class="section project">
             <div class="wrapper flex projects _2">
                 <div id="heading-container3" class="wrap h4">
-                    <h4 class="fade-up3 tricks">The Challenge</h4>
+                    <h2 class="fade-up3 heading-scale-4 tricks">The Challenge</h2>
                 </div>
                 <div class="wrap project">
                     <div class="text-block project">
@@ -411,8 +416,10 @@
         <div class="section project">
             <div class="wrapper flex projects _2">
                 <div id="heading-container5" class="wrap h4">
-                    <h4 class="fade-up5 tricks">Technical</h4>
-                    <h4 class="fade-up5 tricks">Stack</h4>
+                    <h2 class="heading-scale-4 project-section-heading">
+                        <span class="fade-up5 tricks project-heading-line">Technical</span>
+                        <span class="fade-up5 tricks project-heading-line">Stack</span>
+                    </h2>
                 </div>
                 <div class="wrap project">
                     <div class="text-block project">
@@ -448,8 +455,10 @@
         <div class="section project">
             <div class="wrapper flex projects _2">
                 <div id="heading-container6" class="wrap h4">
-                    <h4 class="fade-up6 tricks">Key</h4>
-                    <h4 class="fade-up6 tricks">Insights</h4>
+                    <h2 class="heading-scale-4 project-section-heading">
+                        <span class="fade-up6 tricks project-heading-line">Key</span>
+                        <span class="fade-up6 tricks project-heading-line">Insights</span>
+                    </h2>
                 </div>
                 <div class="wrap project">
                     <div class="text-block project">
@@ -487,8 +496,10 @@
         <div class="section project">
             <div class="wrapper flex projects _2">
                 <div id="heading-container8" class="wrap h4">
-                    <h4 class="fade-up8 tricks">Key</h4>
-                    <h4 class="fade-up8 tricks">Achievements</h4>
+                    <h2 class="heading-scale-4 project-section-heading">
+                        <span class="fade-up8 tricks project-heading-line">Key</span>
+                        <span class="fade-up8 tricks project-heading-line">Achievements</span>
+                    </h2>
                 </div>
                 <div class="wrap project">
                     <div class="text-block project">
@@ -522,11 +533,12 @@
                             src="images/candigo-thumb-large.jpg" alt=""></div>
                 </a>
             </div>
-            <main class="main-copy" style="position: relative; z-index: 1;">
+            <div class="main-copy" style="position: relative; z-index: 1;">
                 <h2 id="heading-container4" class="fade-up4 tricks" style="position: relative; z-index: 2;">next<br>
                 </h2>
-            </main>
+            </div>
         </div>
+        </main>
 
         <script>
             (function () {
@@ -580,7 +592,7 @@
             })();
         </script>
         <!-- Footer -->
-        <div id="contact" class="section footer">
+        <footer id="contact" class="section footer">
             <div class="list-wrapper next-project">
                 <div class="btm-line-copy"></div>
             </div>
@@ -616,8 +628,8 @@
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="line-wrapper">
+        </footer>
+        <div class="line-wrapper" aria-hidden="true">
             <div class="inner-line-wrapper _1">
                 <div class="line _1"></div>
             </div>
@@ -714,6 +726,7 @@
     <script>
         window.SiteI18n && window.SiteI18n.apply();
     </script>
+    <script src="vendor/js/nav-a11y.js"></script>
 
     <script>
         var tricksWord = document.getElementsByClassName("tricks");
