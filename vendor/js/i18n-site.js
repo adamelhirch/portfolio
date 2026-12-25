@@ -39,7 +39,9 @@
       var rule = rules[i];
       var nodes = document.querySelectorAll(rule.selector);
       for (var j = 0; j < nodes.length; j++) {
-        if (rule.html) {
+        if (rule.attr) {
+          nodes[j].setAttribute(rule.attr, rule.text);
+        } else if (rule.html) {
           nodes[j].innerHTML = rule.text;
         } else {
           nodes[j].textContent = rule.text;
@@ -47,6 +49,30 @@
       }
     }
   }
+
+  var sharedA11yRules = {
+    en: [
+      { selector: ".skip-link", text: "Skip to main content" },
+      { selector: "#site-nav-menu", attr: "aria-label", text: "Primary navigation" },
+      { selector: ".menu-button", attr: "data-label-open", text: "Open menu" },
+      { selector: ".menu-button", attr: "data-label-close", text: "Close menu" },
+      { selector: ".menu-button", attr: "aria-label", text: "Open menu" }
+    ],
+    fr: [
+      { selector: ".skip-link", text: "Aller au contenu principal" },
+      { selector: "#site-nav-menu", attr: "aria-label", text: "Navigation principale" },
+      { selector: ".menu-button", attr: "data-label-open", text: "Ouvrir le menu" },
+      { selector: ".menu-button", attr: "data-label-close", text: "Fermer le menu" },
+      { selector: ".menu-button", attr: "aria-label", text: "Ouvrir le menu" }
+    ],
+    es: [
+      { selector: ".skip-link", text: "Saltar al contenido principal" },
+      { selector: "#site-nav-menu", attr: "aria-label", text: "Navegación principal" },
+      { selector: ".menu-button", attr: "data-label-open", text: "Abrir menú" },
+      { selector: ".menu-button", attr: "data-label-close", text: "Cerrar menú" },
+      { selector: ".menu-button", attr: "aria-label", text: "Abrir menú" }
+    ]
+  };
 
   var translations = {
     "index.html": {
@@ -82,7 +108,7 @@
           { selector: '[data-i18n="cat_languages"]', text: "Langues" },
           {
             selector: '[data-i18n="skill_languages"]',
-            text: "<li>Français</li><li>English</li><li>Español</li><li>العربية</li>",
+            text: '<li lang="fr">Français</li><li lang="en">English</li><li lang="es">Español</li><li lang="ar" dir="rtl">العربية</li>',
             html: true
           },
           { selector: ".main > .list-wrapper .project-name-wrap .div-4 .span", text: "rôle" },
@@ -128,7 +154,7 @@
           { selector: '[data-i18n="cat_languages"]', text: "Idiomas" },
           {
             selector: '[data-i18n="skill_languages"]',
-            text: "<li>Español</li><li>Français</li><li>English</li><li>العربية</li>",
+            text: '<li lang="es">Español</li><li lang="fr">Français</li><li lang="en">English</li><li lang="ar" dir="rtl">العربية</li>',
             html: true
           },
           { selector: ".main > .list-wrapper .project-name-wrap .div-4 .span", text: "rol" },
@@ -159,18 +185,18 @@
           { selector: ".hero .div-5 .hero-text._2", text: "rôle :" },
           { selector: ".hero .div-5 .hero-text-under._2", text: "Développement full-stack, Product Design" },
           { selector: ".hero .div-6 .hero-text._3", text: "année :" },
-          { selector: "#heading-container1 h4:nth-child(2)", text: "plateforme IA de" },
-          { selector: "#heading-container1 h4:nth-child(3)", text: "candidature" },
+          { selector: "#heading-container1 .project-heading-line:nth-child(2)", text: "plateforme IA de" },
+          { selector: "#heading-container1 .project-heading-line:nth-child(3)", text: "candidature" },
           {
             selector: "#heading-container-desc .text-block.project",
             text: "CandiGO est une plateforme de candidature propulsée par l'IA qui transforme le processus long et fatigant d'adaptation des CV et lettres de motivation en un workflow intelligent et fluide. Pensée pour les étudiants et jeunes actifs en France à la recherche de stages, d'alternances et de premiers postes."
           },
-          { selector: "#heading-container2 h4", text: "Le problème" },
+          { selector: "#heading-container2 h2", text: "Le problème" },
           {
             selector: "#heading-container2 + .wrap.project .text-block.project",
             text: "Les candidats peuvent passer jusqu'à 1 heure par candidature à adapter manuellement leur CV et leur lettre de motivation. Les ATS éliminent plus de 75 % des candidatures avant lecture humaine, en rejetant souvent les CV visuels de type Canva."
           },
-          { selector: "#heading-container3 h4", text: "La solution" },
+          { selector: "#heading-container3 h2", text: "La solution" },
           {
             selector: "#heading-container3 + .wrap.project .text-block.project",
             text: "CandiGO automatise tout le workflow de candidature grâce à une extension navigateur pour importer une offre en un clic. L'IA sélectionne les compétences, expériences et formations pertinentes, puis les aligne avec les mots-clés de l'offre pour générer des CV et lettres de motivation personnalisés, optimisés ATS, en moins de 10 minutes.<br><br><strong>Jusqu'à 83 % de gain de temps :</strong> de 1 heure à 10 minutes par candidature.",
@@ -195,18 +221,18 @@
           { selector: ".hero .div-5 .hero-text._2", text: "rol:" },
           { selector: ".hero .div-5 .hero-text-under._2", text: "Desarrollo full-stack, diseño de producto" },
           { selector: ".hero .div-6 .hero-text._3", text: "año:" },
-          { selector: "#heading-container1 h4:nth-child(2)", text: "plataforma de IA para" },
-          { selector: "#heading-container1 h4:nth-child(3)", text: "candidaturas" },
+          { selector: "#heading-container1 .project-heading-line:nth-child(2)", text: "plataforma de IA para" },
+          { selector: "#heading-container1 .project-heading-line:nth-child(3)", text: "candidaturas" },
           {
             selector: "#heading-container-desc .text-block.project",
             text: "CandiGO es una plataforma de candidaturas impulsada por IA que transforma el proceso agotador de adaptar CV y carta de presentación en un flujo inteligente y rápido. Está diseñada para estudiantes y jóvenes profesionales en Francia que buscan prácticas, alternancia y primeros empleos."
           },
-          { selector: "#heading-container2 h4", text: "El problema" },
+          { selector: "#heading-container2 h2", text: "El problema" },
           {
             selector: "#heading-container2 + .wrap.project .text-block.project",
             text: "Los candidatos pueden dedicar hasta 1 hora por solicitud para adaptar manualmente CV y carta. Los ATS filtran más del 75 % de las candidaturas antes de revisión humana y suelen descartar CV visuales tipo Canva."
           },
-          { selector: "#heading-container3 h4", text: "La solución" },
+          { selector: "#heading-container3 h2", text: "La solución" },
           {
             selector: "#heading-container3 + .wrap.project .text-block.project",
             text: "CandiGO automatiza todo el flujo de candidatura con una extensión de navegador para importar ofertas en un clic. La IA selecciona competencias, experiencias y formación relevantes, y las alinea con palabras clave de la oferta para generar CV y cartas personalizados, optimizados para ATS, en menos de 10 minutos.<br><br><strong>Hasta un 83 % menos de tiempo:</strong> de 1 hora a 10 minutos por candidatura.",
@@ -232,19 +258,18 @@
           { selector: ".hero .div-5 .hero-text._2", text: "rôle :" },
           { selector: ".hero .div-5 .hero-text-under._2", text: "Data Engineer, Développeur full-stack" },
           { selector: ".hero .div-6 .hero-text._3", text: "année :" },
-          { selector: "#heading-container h4:nth-child(2)", text: "Recherche de séries TV" },
-          { selector: "#heading-container h4:nth-child(3)", text: "& recommandation" },
+          { selector: "#heading-container .project-heading-line:nth-child(2)", text: "Recherche de séries TV" },
+          { selector: "#heading-container .project-heading-line:nth-child(3)", text: "& recommandation" },
           {
             selector: "#heading-container-desc .text-block.project",
             text: "SeriesFlix est un moteur full-stack de recherche et de recommandation de séries TV, basé sur le NLP pour analyser plus de 15 000 sous-titres. Construit avec Flask, React et PostgreSQL, il intègre un ranking BM25 et un filtrage basé contenu pour des recommandations personnalisées."
           },
-          { selector: "#heading-container3 h4", text: "Le challenge" },
+          { selector: "#heading-container3 h2", text: "Le challenge" },
           {
             selector: "#heading-container3 + .wrap.project .text-block.project",
             text: "Le principal défi était de traiter et d'indexer un très grand volume de données textuelles non structurées provenant de fichiers SRT. J'ai construit un pipeline ETL automatisé qui décompresse, parse, nettoie et indexe les sous-titres, avec enrichissement des métadonnées via Mistral AI et récupération des visuels/cast via l'API TMDB."
           },
-          { selector: "#heading-container5 h4:nth-child(1)", text: "Fonctionnalités" },
-          { selector: "#heading-container5 h4:nth-child(2)", text: "clés" },
+          { selector: "#heading-container5 h2", text: "Fonctionnalités clés" },
           { selector: "#heading-container5 + .wrap.project li:nth-child(1)", text: "<strong>Recherche BM25 :</strong> recherche par contenu réel de dialogues avec score de pertinence.", html: true },
           { selector: "#heading-container5 + .wrap.project li:nth-child(2)", text: "<strong>Recommandations IA :</strong> filtrage basé contenu avec TF-IDF et similarité cosinus.", html: true },
           { selector: "#heading-container5 + .wrap.project li:nth-child(3)", text: "<strong>Ingestion des métadonnées :</strong> pipeline automatisé avec Mistral AI pour l'identification des séries.", html: true },
@@ -267,19 +292,18 @@
           { selector: ".hero .div-5 .hero-text._2", text: "rol:" },
           { selector: ".hero .div-5 .hero-text-under._2", text: "Data Engineer, desarrollador full-stack" },
           { selector: ".hero .div-6 .hero-text._3", text: "año:" },
-          { selector: "#heading-container h4:nth-child(2)", text: "Búsqueda de series TV" },
-          { selector: "#heading-container h4:nth-child(3)", text: "& recomendación" },
+          { selector: "#heading-container .project-heading-line:nth-child(2)", text: "Búsqueda de series TV" },
+          { selector: "#heading-container .project-heading-line:nth-child(3)", text: "& recomendación" },
           {
             selector: "#heading-container-desc .text-block.project",
             text: "SeriesFlix es un motor full-stack de búsqueda y recomendación de series de TV que usa NLP para analizar más de 15.000 subtítulos. Construido con Flask, React y PostgreSQL, incorpora ranking BM25 y filtrado basado en contenido para recomendaciones personalizadas."
           },
-          { selector: "#heading-container3 h4", text: "El reto" },
+          { selector: "#heading-container3 h2", text: "El reto" },
           {
             selector: "#heading-container3 + .wrap.project .text-block.project",
             text: "El principal reto fue procesar e indexar grandes volúmenes de datos textuales no estructurados de archivos SRT. Desarrollé un pipeline ETL automatizado que descomprime, parsea, limpia e indexa subtítulos, enriqueciendo metadatos con Mistral AI y recuperando pósters/reparto con la API de TMDB."
           },
-          { selector: "#heading-container5 h4:nth-child(1)", text: "Funciones" },
-          { selector: "#heading-container5 h4:nth-child(2)", text: "clave" },
+          { selector: "#heading-container5 h2", text: "Funciones clave" },
           { selector: "#heading-container5 + .wrap.project li:nth-child(1)", text: "<strong>Búsqueda BM25:</strong> búsqueda por diálogos reales con puntuación de relevancia.", html: true },
           { selector: "#heading-container5 + .wrap.project li:nth-child(2)", text: "<strong>Recomendaciones IA:</strong> filtrado basado en contenido con TF-IDF y similitud coseno.", html: true },
           { selector: "#heading-container5 + .wrap.project li:nth-child(3)", text: "<strong>Ingesta de metadatos:</strong> pipeline automatizado con Mistral AI para identificar series.", html: true },
@@ -304,33 +328,33 @@
           { selector: ".hero .div-5 .hero-text._2", text: "rôle :" },
           { selector: ".hero .div-5 .hero-text-under._2", text: "Data Analyst, Développeur BI" },
           { selector: ".hero .div-6 .hero-text._3", text: "année :" },
-          { selector: "#heading-container h4:nth-child(2)", text: "Analyse nutritionnelle" },
-          { selector: "#heading-container h4:nth-child(3)", text: "Dashboard" },
+          { selector: "#heading-container .project-heading-line:nth-child(2)", text: "Analyse nutritionnelle" },
+          { selector: "#heading-container .project-heading-line:nth-child(3)", text: "Dashboard" },
           {
             selector: "#heading-container-desc .text-block.project",
             text: "NutriSight est un projet de business intelligence qui transforme les données Open Food Facts en dashboards interactifs Power BI. Le projet comprend un pipeline ETL complet sous KNIME pour nettoyer, normaliser et enrichir les données nutritionnelles de milliers de produits, puis visualiser les insights clés autour des Nutri-scores, des tendances de vente et de la composition des produits."
           },
-          { selector: "#heading-container3 h4", text: "Le challenge" },
+          { selector: "#heading-container3 h2", text: "Le challenge" },
           {
             selector: "#heading-container3 + .wrap.project .text-block.project",
             text: "La base Open Food Facts contient des millions d'entrées avec formats incohérents, valeurs manquantes et données nutritionnelles non structurées. Le défi était de construire un pipeline fiable pour nettoyer et standardiser ces données brutes, calculer des Nutri-scores pertinents et livrer des insights actionnables via des dashboards interactifs permettant d'explorer les produits par catégorie, pays et qualité nutritionnelle."
           },
-          { selector: "#heading-container5 h4:nth-child(1)", text: "Stack" },
-          { selector: "#heading-container5 h4:nth-child(2)", text: "technique" },
+          { selector: "#heading-container5 .project-heading-line:nth-child(1)", text: "Stack" },
+          { selector: "#heading-container5 .project-heading-line:nth-child(2)", text: "technique" },
           {
             selector: "#heading-container5 + .wrap.project .text-block.project",
             text: "<strong>ETL :</strong> KNIME Analytics Platform - workflows de nettoyage, normalisation et transformation des données<br /><strong>Visualisation :</strong> Microsoft Power BI - dashboards interactifs avec slicers, jauges et drill-down<br /><strong>Source de données :</strong> Open Food Facts (CSV/API) - base alimentaire open source mondiale<br /><strong>Analyse :</strong> calcul Nutri-score, décomposition nutritionnelle, analyse des tendances de vente<br /><strong>Traitement des données :</strong> Excel, manipulation CSV, validation de qualité des données",
             html: true
           },
-          { selector: "#heading-container6 h4:nth-child(1)", text: "Insights" },
-          { selector: "#heading-container6 h4:nth-child(2)", text: "clés" },
+          { selector: "#heading-container6 .project-heading-line:nth-child(1)", text: "Insights" },
+          { selector: "#heading-container6 .project-heading-line:nth-child(2)", text: "clés" },
           {
             selector: "#heading-container6 + .wrap.project .text-block.project",
             text: "<strong>Dashboard de recherche produit :</strong> explorateur interactif avec jauge Nutri-score en temps réel, métriques énergétiques (kJ/100g), quantité vendue et composition détaillée (lipides, sucres, protéines, fibres, sel) en donuts. Les localisations produits sont cartographiées.<br /><br /><strong>Dashboard d'analyse des ventes :</strong> vue multidimensionnelle des ventes par catégorie (épicerie, snacks, confiserie...), distribution des Nutri-scores sur 2,1M+ entrées, ventes par pays (US 42 %, France 27 %, UK 15 %) et top produits vendus.",
             html: true
           },
-          { selector: "#heading-container8 h4:nth-child(1)", text: "Résultats" },
-          { selector: "#heading-container8 h4:nth-child(2)", text: "clés" },
+          { selector: "#heading-container8 .project-heading-line:nth-child(1)", text: "Résultats" },
+          { selector: "#heading-container8 .project-heading-line:nth-child(2)", text: "clés" },
           {
             selector: "#heading-container8 + .wrap.project .text-block.project",
             text: "- Traitement et nettoyage de milliers de produits Open Food Facts<br />- Construction d'un pipeline ETL KNIME complet pour normalisation et assurance qualité<br />- Conception de 2 dashboards Power BI interactifs avec drill-down et filtres dynamiques<br />- Implémentation du calcul et de la visualisation du Nutri-score via jauges intuitives<br />- Analyse des tendances de vente sur 5 pays et plus de 11 catégories alimentaires<br />- Création d'un explorateur produit avec analyse nutritionnelle en temps réel",
@@ -354,33 +378,33 @@
           { selector: ".hero .div-5 .hero-text._2", text: "rol:" },
           { selector: ".hero .div-5 .hero-text-under._2", text: "Data Analyst, desarrollador BI" },
           { selector: ".hero .div-6 .hero-text._3", text: "año:" },
-          { selector: "#heading-container h4:nth-child(2)", text: "Análisis nutricional" },
-          { selector: "#heading-container h4:nth-child(3)", text: "Dashboard" },
+          { selector: "#heading-container .project-heading-line:nth-child(2)", text: "Análisis nutricional" },
+          { selector: "#heading-container .project-heading-line:nth-child(3)", text: "Dashboard" },
           {
             selector: "#heading-container-desc .text-block.project",
             text: "NutriSight es un proyecto de business intelligence que transforma los datos de Open Food Facts en dashboards interactivos de Power BI. El proyecto incluyó un pipeline ETL completo en KNIME para limpiar, normalizar y enriquecer datos nutricionales de miles de productos, y visualizar insights clave sobre Nutri-score, patrones de ventas y composición de productos."
           },
-          { selector: "#heading-container3 h4", text: "El reto" },
+          { selector: "#heading-container3 h2", text: "El reto" },
           {
             selector: "#heading-container3 + .wrap.project .text-block.project",
             text: "La base Open Food Facts contiene millones de registros con formatos inconsistentes, valores faltantes y datos nutricionales no estructurados. El reto fue construir un pipeline fiable para limpiar y estandarizar esos datos, calcular Nutri-scores relevantes y entregar insights accionables mediante dashboards interactivos para explorar productos por categoría, país y calidad nutricional."
           },
-          { selector: "#heading-container5 h4:nth-child(1)", text: "Stack" },
-          { selector: "#heading-container5 h4:nth-child(2)", text: "técnico" },
+          { selector: "#heading-container5 .project-heading-line:nth-child(1)", text: "Stack" },
+          { selector: "#heading-container5 .project-heading-line:nth-child(2)", text: "técnico" },
           {
             selector: "#heading-container5 + .wrap.project .text-block.project",
             text: "<strong>ETL:</strong> KNIME Analytics Platform - flujos de limpieza, normalización y transformación de datos<br /><strong>Visualización:</strong> Microsoft Power BI - dashboards interactivos con segmentadores, medidores y drill-down<br /><strong>Fuente de datos:</strong> Open Food Facts (CSV/API) - base alimentaria open source global<br /><strong>Análisis:</strong> cálculo de Nutri-score, desglose nutricional, análisis de patrones de venta<br /><strong>Procesamiento de datos:</strong> Excel, manipulación CSV, validación de calidad de datos",
             html: true
           },
-          { selector: "#heading-container6 h4:nth-child(1)", text: "Insights" },
-          { selector: "#heading-container6 h4:nth-child(2)", text: "clave" },
+          { selector: "#heading-container6 .project-heading-line:nth-child(1)", text: "Insights" },
+          { selector: "#heading-container6 .project-heading-line:nth-child(2)", text: "clave" },
           {
             selector: "#heading-container6 + .wrap.project .text-block.project",
             text: "<strong>Dashboard de búsqueda de productos:</strong> explorador interactivo con medidor Nutri-score en tiempo real, métricas energéticas (kJ/100g), cantidad vendida y composición detallada (grasa, azúcar, proteína, fibra, sal) en gráficos donut. Las ubicaciones de productos se muestran en mapa.<br /><br /><strong>Dashboard de análisis de ventas:</strong> desglose multidimensional de ventas por categoría (supermercado, snacks, confitería...), distribución de Nutri-score sobre más de 2,1M registros, ventas por país (EE.UU. 42 %, Francia 27 %, Reino Unido 15 %) y productos más vendidos.",
             html: true
           },
-          { selector: "#heading-container8 h4:nth-child(1)", text: "Logros" },
-          { selector: "#heading-container8 h4:nth-child(2)", text: "clave" },
+          { selector: "#heading-container8 .project-heading-line:nth-child(1)", text: "Logros" },
+          { selector: "#heading-container8 .project-heading-line:nth-child(2)", text: "clave" },
           {
             selector: "#heading-container8 + .wrap.project .text-block.project",
             text: "- Procesamiento y limpieza de miles de productos de Open Food Facts<br />- Construcción de un pipeline ETL completo en KNIME para normalización y control de calidad<br />- Diseño de 2 dashboards interactivos en Power BI con drill-down y filtros dinámicos<br />- Implementación del cálculo y visualización de Nutri-score con medidores intuitivos<br />- Análisis de patrones de venta en 5 países y más de 11 categorías alimentarias<br />- Creación de un explorador de productos con desglose nutricional en tiempo real",
@@ -406,18 +430,18 @@
           { selector: ".hero .div-5 .hero-text._2", text: "rôle :" },
           { selector: ".hero .div-5 .hero-text-under._2", text: "Architecte projet, Chef de projet" },
           { selector: ".hero .div-6 .hero-text._3", text: "année :" },
-          { selector: "#heading-container h4:nth-child(2)", text: "Data Engineering & NLP" },
-          { selector: "#heading-container h4:nth-child(3)", text: "Analytics" },
+          { selector: "#heading-container .project-heading-line:nth-child(2)", text: "Data Engineering & NLP" },
+          { selector: "#heading-container .project-heading-line:nth-child(3)", text: "Analytics" },
           {
             selector: "#heading-container-desc .text-block.project",
             text: "Projet académique data à grande échelle sur Yelp Academic. J'ai tenu principalement un rôle d'architecte projet et de chef de projet, en planifiant l'intégralité du projet sur Linear pour permettre à une équipe de 5 de travailler efficacement. J'ai conçu le workflow de bout en bout : ingestion JSONL volumineuse, nettoyage qualité des données, conversion Parquet, préparation NLP et analyse via dashboards pour extraire des insights actionnables sur les comportements reviewers et la qualité des avis."
           },
-          { selector: "#heading-container3 h4", text: "Pipeline & méthode" },
+          { selector: "#heading-container3 h2", text: "Pipeline & méthode" },
           {
             selector: "#heading-container3 + .wrap.project .text-block.project",
             text: "Défi principal : transformer des données Yelp brutes hétérogènes en une base analytique fiable tout en pilotant une livraison multi-contributeurs. J'ai structuré la roadmap, les jalons et la répartition des tâches dans Linear pour une équipe de 5. Le pipeline inclut nettoyage robuste (doublons, clés critiques manquantes, normalisation types/dates), persistance Parquet pour la performance, puis préparation NLP (tokenization, stopwords, lemmatization) avant analyse TF-IDF/Word2Vec."
           },
-          { selector: "#heading-container5 h4", text: "Insights clés" },
+          { selector: "#heading-container5 h2", text: "Insights clés" },
           { selector: "#heading-container5 + .wrap.project li:nth-child(1)", text: "<strong>Profils reviewers :</strong> différences nettes de sévérité et de verbosité selon le profil utilisateur.", html: true },
           { selector: "#heading-container5 + .wrap.project li:nth-child(2)", text: "<strong>Dynamique des avis :</strong> relation observable entre longueur des avis et nombre d'étoiles.", html: true },
           { selector: "#heading-container5 + .wrap.project li:nth-child(3)", text: "<strong>Répartition satisfaction :</strong> distribution des sentiments dérivée des classes d'étoiles.", html: true },
@@ -440,18 +464,18 @@
           { selector: ".hero .div-5 .hero-text._2", text: "rol:" },
           { selector: ".hero .div-5 .hero-text-under._2", text: "Arquitecto del proyecto, Project Manager" },
           { selector: ".hero .div-6 .hero-text._3", text: "año:" },
-          { selector: "#heading-container h4:nth-child(2)", text: "Data Engineering & NLP" },
-          { selector: "#heading-container h4:nth-child(3)", text: "Analytics" },
+          { selector: "#heading-container .project-heading-line:nth-child(2)", text: "Data Engineering & NLP" },
+          { selector: "#heading-container .project-heading-line:nth-child(3)", text: "Analytics" },
           {
             selector: "#heading-container-desc .text-block.project",
             text: "Proyecto académico de datos a gran escala sobre Yelp Academic. Mi rol principal fue arquitecto del proyecto y project manager, planificando el proyecto completo en Linear para que un equipo de 5 pudiera trabajar de forma eficiente. Diseñé el flujo end-to-end: ingesta de JSONL voluminoso, limpieza de calidad, conversión a Parquet, preparación NLP y análisis con dashboards para obtener insights accionables sobre comportamiento de reviewers y calidad de reseñas."
           },
-          { selector: "#heading-container3 h4", text: "Pipeline y método" },
+          { selector: "#heading-container3 h2", text: "Pipeline y método" },
           {
             selector: "#heading-container3 + .wrap.project .text-block.project",
             text: "Reto principal: transformar datos Yelp crudos y heterogéneos en una base analítica fiable mientras se coordinaba una entrega con varios colaboradores. Estructuré la hoja de ruta, hitos y ownership de tareas en Linear para un equipo de 5. El pipeline incluye limpieza robusta (duplicados, claves críticas faltantes, normalización de tipos/fechas), persistencia en Parquet para rendimiento, y preparación NLP (tokenización, stopwords, lematización) antes del análisis TF-IDF/Word2Vec."
           },
-          { selector: "#heading-container5 h4", text: "Insights clave" },
+          { selector: "#heading-container5 h2", text: "Insights clave" },
           { selector: "#heading-container5 + .wrap.project li:nth-child(1)", text: "<strong>Perfiles de reviewers:</strong> diferencias claras de severidad y verbosidad según perfil de usuario.", html: true },
           { selector: "#heading-container5 + .wrap.project li:nth-child(2)", text: "<strong>Dinámica de reseñas:</strong> relación observable entre longitud de reseña y puntuación en estrellas.", html: true },
           { selector: "#heading-container5 + .wrap.project li:nth-child(3)", text: "<strong>Distribución de satisfacción:</strong> reparto de sentimiento derivado de clases de estrellas.", html: true },
@@ -546,19 +570,22 @@
   function apply(forcedLanguage) {
     var page = getPageKey();
     var pageTranslations = translations[page];
-    if (!pageTranslations) return;
-
     var lang = resolveLanguage(forcedLanguage);
-    var selected = pageTranslations[lang];
 
     document.documentElement.setAttribute("lang", lang);
+    applyRules(sharedA11yRules[lang] || sharedA11yRules.en);
 
-    if (!selected) {
-      return;
+    if (pageTranslations) {
+      var selected = pageTranslations[lang];
+      if (selected) {
+        applyMeta(selected.meta);
+        applyRules(selected.rules);
+      }
     }
 
-    applyMeta(selected.meta);
-    applyRules(selected.rules);
+    if (window.NavA11y && typeof window.NavA11y.syncLabels === "function") {
+      window.NavA11y.syncLabels();
+    }
   }
 
   window.SiteI18n = {

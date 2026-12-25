@@ -6786,3 +6786,183 @@ strong {
     height: 75vh;
   }
 }
+
+/* Accessibility: Skip Link, Native Menu Button, and Semantic Heading Parity */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 2147483647;
+  padding: 0.75rem 1.25rem;
+  background-color: #111111;
+  color: #ffffff;
+  font-family: Lato, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  transform: translateY(-200%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+main#main-content:focus {
+  outline: none;
+}
+
+button.menu-button {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+button.menu-button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+@media screen and (max-width: 991px) {
+  button.menu-button {
+    background-color: transparent;
+    border: 2px solid #000000;
+  }
+
+  button.menu-button.white {
+    border-color: var(--fa-bg);
+  }
+
+  .nav-menu.is-open {
+    display: flex;
+  }
+}
+
+/* Preserve visual typography when binding semantic heading levels via classes */
+.hero-heading-group {
+  display: flex;
+  flex-flow: wrap;
+  place-content: center flex-start;
+  align-items: flex-start;
+  width: 100%;
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  line-height: normal;
+}
+
+.about-hero-heading {
+  display: flex;
+  flex-flow: wrap;
+  place-content: center flex-start;
+  align-items: flex-start;
+  row-gap: 0.35vw;
+  width: 100%;
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  line-height: normal;
+}
+
+.hero-header {
+  display: block;
+  color: var(--off-black);
+  font-family: Tt travels, sans-serif;
+}
+
+.heading-6 {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-family: Tt travels, sans-serif;
+  font-weight: 500;
+  line-height: 1em;
+}
+
+.text-span,
+.text-span-load {
+  color: var(--off-black);
+  font-family: Tt travels, sans-serif;
+  text-decoration: none;
+}
+
+.heading-scale-3 {
+  color: var(--off-black);
+  letter-spacing: -.5vw;
+  margin-top: 0;
+  margin-bottom: 0;
+  font-family: Tt travels, sans-serif;
+  font-size: 8vw;
+  font-weight: 600;
+  line-height: 1em;
+}
+
+.heading-scale-4 {
+  color: inherit;
+  letter-spacing: -.1vw;
+  margin-top: 0;
+  margin-bottom: 0;
+  font-family: Tt travels, sans-serif;
+  font-size: 3.5vw;
+  font-weight: 600;
+  line-height: 1em;
+}
+
+.project-title-heading,
+.project-section-heading {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.project-heading-line {
+  display: block;
+}
+
+.h5 {
+  margin-top: 0;
+}
+
+@media screen and (max-width: 991px) {
+  .about-hero-heading {
+    row-gap: 0.8vw;
+  }
+
+  .hero-heading-group,
+  .about-hero-heading {
+    letter-spacing: normal;
+    font-size: inherit;
+  }
+
+  .project-title-heading.heading-scale-4 {
+    letter-spacing: -.1vw;
+    font-size: 3.5vw;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .hero-heading-group,
+  .about-hero-heading {
+    letter-spacing: normal;
+  }
+
+  .heading-scale-4,
+  .project-title-heading.heading-scale-4 {
+    letter-spacing: -.1vw;
+    font-size: 10vw;
+  }
+}
